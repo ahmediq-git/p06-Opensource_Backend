@@ -37,6 +37,10 @@ export default function RulesPage() {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    // Rewriting the permission rules is an administrator
+                    // action, so it has to carry the admin token like every
+                    // other privileged call in this UI.
+                    'Authorization': 'Bearer ' + window.localStorage.getItem('jwt')?.replace(/"/g, '')
                 },
                 body: JSON.stringify(combinedRules),
             });
@@ -61,7 +65,14 @@ export default function RulesPage() {
         try {
             setLoading(true);
             // Make an API call to fetch rules from the backend
-            const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/rules/get_rules`);
+            const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/rules/get_rules`, {
+                headers: {
+                    // The rule set describes who may do what, so reading it is
+                    // admin-only. This call sent no credentials at all, which
+                    // is why the page came back empty.
+                    'Authorization': 'Bearer ' + window.localStorage.getItem('jwt')?.replace(/"/g, '')
+                }
+            });
 
             if (!response.ok) {
                 setLoading(false);

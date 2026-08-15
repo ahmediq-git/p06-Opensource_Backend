@@ -1,0 +1,16 @@
+/target
+
+# Generated at first boot: JWT signing key and the managed CouchDB password.
+.env
+
+# The supervised CouchDB instance: config, databases and logs.
+/couchdb
+
+# Runtime data written by the server.
+/files
+/exports
+/backups
+
+# Golden-corpus generator scratch.
+/tools/golden-corpus/node_modules
+/tools/golden-corpus/package-lock.json
