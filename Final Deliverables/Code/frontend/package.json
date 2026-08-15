@@ -47,5 +47,10 @@
     "postcss": "^8.4.31",
     "tailwindcss": "^3.3.3",
     "vite": "^4.4.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "@azure/storage-blob": "12.17.0"
+    }
   }
 }
